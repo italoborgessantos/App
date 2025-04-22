@@ -1,62 +1,90 @@
+from flask import Flask, send_from_directory
 import os
 from dotenv import load_dotenv
-from flask import Flask, render_template
-from flask_sqlalchemy import SQLAlchemy
-from flask import url_for
+from flask_cors import CORS
 from pymysql import DatabaseError
-from models.clientes import Cliente
-from models.database import db
 
-app = Flask(__name__)
-app.config['SECRET_KEY'] = 'italotestes'
+from .auth.authenticate import jwt_required
+from .routes.client_routes import client_bp
+from .routes.product_routes import product_bp
+from .routes.order_routes import order_bp
+from .routes.auth_routes import auth_bp
+from .models.database import db
 
 
 def create_app():
+    app = Flask(__name__)
+    CORS(app)
 
     load_dotenv()
-
-    app = Flask(__name__)
+    app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
 
     app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL')
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
     db.init_app(app)
+
+    app.register_blueprint(client_bp)
+    app.register_blueprint(product_bp)
+    app.register_blueprint(order_bp)
+    app.register_blueprint(auth_bp)
+
     try:
         with app.app_context():
+            db.drop_all()
             db.create_all()
     except DatabaseError as err:
         if 'already exists' in err._sql_message():
+            db.drop_all()
+            db.create_all()
             print("Databases already exist.")
         else:
             print(err)
+    return app
+
+
+app = create_app()
+
+
+@app.route('/funcionarios')
+def login():
+    return send_from_directory('static', 'cadastro.html')
 
 
 @app.route('/')
-def index():
-    return 'Olá, mundo!'
+def home():
+    return send_from_directory('static', 'login.html')
 
 
-@app.route('/cliente/<int:cliente_id>}', methods=['POST'])
-def create(cliente_id):
-    return render_template('arquivo.html')
+@app.route('/dashboard')
+def dashboard():
+    return send_from_directory('static', 'dashboard.html')
 
 
-@app.route('/cliente/int: <cliente_id>', methods=['PUT'])
-def edit(cliente_id):
-    return 'editei'
+@app.route('/produtos/novo')
+def registro_produtos():
+    return send_from_directory('static', 'registro_produtos.html')
 
 
-@app.route('/cliente/int: <cliente_id>', methods=['GET'])
-def get_client(cliente_id):
-    return 'busquei'
+@app.route('/pedidos/novo')
+def registro_pedido():
+    return send_from_directory('static', 'registro_pedidos.html')
 
 
-@app.route('/cliente/int: <cliente_id>', methods=['DELETE'])
-def del_client(cliente_id):
-    return 'deletei'
+@app.route('/clientes/novo')
+def registro_clientes():
+    return send_from_directory('static', 'registro_clientes.html')
+
+
+@app.route('/produtos')
+def listar_produtos():
+    return send_from_directory('static', 'produtos.html')
+
+
+@app.route('/clientes')
+def listar_clientes():
+    return send_from_directory('static', 'clientes.html')
 
 
 if __name__ == '__main__':
-    app.run()
-
-create_app()
+    app.run(debug=True)
