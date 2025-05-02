@@ -1,4 +1,5 @@
 .venv/
+mycerts/
 venv/
 *.pyc
 __pycache__/

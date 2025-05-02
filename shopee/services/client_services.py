@@ -1,5 +1,5 @@
-from ..models.client import Client
-from ..models.database import db
+from models.client import Client
+from models.database import db
 
 
 def create_client(data):

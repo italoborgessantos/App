@@ -1,5 +1,5 @@
-from ..models.products import Product
-from ..models.database import db
+from models.products import Product
+from models.database import db
 
 
 def create_product(data):

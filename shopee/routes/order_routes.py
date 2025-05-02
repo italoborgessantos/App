@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify
-from ..auth.authenticate import jwt_required
-from ..services.order_services import *
+from auth.authenticate import jwt_required
+from services.order_services import *
 
 order_bp = Blueprint('order_bp', __name__)
 

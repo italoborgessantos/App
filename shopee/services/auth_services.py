@@ -1,6 +1,6 @@
-from ..services.client_services import get_client
-from ..models.employee import Employee
-from ..models.database import db
+from services.client_services import get_client
+from models.employee import Employee
+from models.database import db
 from flask import current_app
 import jwt
 import datetime

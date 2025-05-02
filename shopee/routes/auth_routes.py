@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from ..services.auth_services import create_employee, login_employee
+from services.auth_services import create_employee, login_employee
 
 auth_bp = Blueprint('auth_bp', __name__)
 

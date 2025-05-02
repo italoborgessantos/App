@@ -2,8 +2,8 @@ from typing import List
 from sqlalchemy import Column, Integer, String, Float
 from sqlalchemy.orm import relationship
 
-from ..models.database import BaseModel
-from ..models.orderproducts import OrderProduct
+from models.database import BaseModel
+from models.orderproducts import OrderProduct
 
 
 class Product(BaseModel):

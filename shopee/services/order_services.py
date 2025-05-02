@@ -1,8 +1,8 @@
-from ..services.product_services import update_product
-from ..models.orderproducts import OrderProduct
-from ..models.products import Product
-from ..models.client import Client
-from ..models.database import db
+from services.product_services import update_product
+from models.orderproducts import OrderProduct
+from models.products import Product
+from models.client import Client
+from models.database import db
 
 
 def make_order(data):

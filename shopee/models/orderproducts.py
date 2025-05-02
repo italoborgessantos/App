@@ -1,4 +1,4 @@
-from ..models.database import BaseModel
+from models.database import BaseModel
 from sqlalchemy import func, ForeignKey
 from sqlalchemy.orm import relationship
 from sqlalchemy import Column, Integer, Float, String, DateTime

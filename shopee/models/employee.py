@@ -1,5 +1,5 @@
 from sqlalchemy import func
-from .database import BaseModel
+from models.database import BaseModel
 from sqlalchemy import Column, Integer, String, DateTime
 from werkzeug.security import generate_password_hash, check_password_hash
 

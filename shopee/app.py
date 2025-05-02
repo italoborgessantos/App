@@ -4,12 +4,12 @@ from dotenv import load_dotenv
 from flask_cors import CORS
 from pymysql import DatabaseError
 
-from .auth.authenticate import jwt_required
-from .routes.client_routes import client_bp
-from .routes.product_routes import product_bp
-from .routes.order_routes import order_bp
-from .routes.auth_routes import auth_bp
-from .models.database import db
+from auth.authenticate import jwt_required
+from routes.client_routes import client_bp
+from routes.product_routes import product_bp
+from routes.order_routes import order_bp
+from routes.auth_routes import auth_bp
+from models.database import db
 
 
 def create_app():
@@ -31,12 +31,12 @@ def create_app():
 
     try:
         with app.app_context():
-            db.drop_all()
+           # db.drop_all()
             db.create_all()
     except DatabaseError as err:
         if 'already exists' in err._sql_message():
-            db.drop_all()
-            db.create_all()
+            # db.drop_all()
+            # db.create_all()
             print("Databases already exist.")
         else:
             print(err)
@@ -87,4 +87,6 @@ def listar_clientes():
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=True, host='0.0.0.0', port=443,
+            ssl_context=('mycerts/certificate.pem', 'mycerts/private_key.pem'))
+   # app.run(debug=True)

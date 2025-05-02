@@ -1,7 +1,7 @@
 from functools import wraps
 import jwt
 from flask import request, jsonify, current_app
-from ..models.employee import Employee
+from models.employee import Employee
 
 
 def jwt_required(f):
