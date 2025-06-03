@@ -87,6 +87,6 @@ def listar_clientes():
 
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=443,
+    app.run(debug=False, host='0.0.0.0', port=443,
             ssl_context=('mycerts/certificate.pem', 'mycerts/private_key.pem'))
    # app.run(debug=True)
