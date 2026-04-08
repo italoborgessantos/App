@@ -21,7 +21,7 @@ export function paginaAnterior() {
 export async function listarPedidos() {
   const token= document.cookie.split('; ').find(row => row.startsWith('token-user=')).split('=')[1];
   try {
-    const response = await api.get("orders", {
+    const response = await api.get("/orders", {
       headers: {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${token}`,

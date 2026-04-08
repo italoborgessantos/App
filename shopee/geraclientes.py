@@ -27,7 +27,7 @@ cursor.execute("""
 print("Tabela `clients` verificada/criada com sucesso.")
 
 # Inserção dos dados
-for _ in range(50000):  # ajuste esse número conforme necessário
+for _ in range(50000):
     name = fake.name()
     email = fake.unique.email()
     phone = fake.phone_number()[:12]

@@ -70,6 +70,7 @@ async function addEventosDeletar(){
               <td>${p.client_name}</td>
               <td>${p.product_name}</td>
               <td>${p.quantity}</td>
+              <td>${p.description || "Detalhes não disponíveis"}</td>
               <td>${p.order_date}</td>
               <td>
                 <button class="deletarPedido btn btn-sm btn-outline-danger">

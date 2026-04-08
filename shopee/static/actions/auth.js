@@ -23,6 +23,10 @@ export async function createUser(user) {
     // Redirecionar
     
   } catch (error) {
+    console.error("Erro ao criar usuário:", error);
+    if(error.response.data.error){
+      alert(error.response.data.error);
+    }
     if (error.response && error.response.status === 403) {
       alert(error.response.data.error);
     } else {

@@ -13,6 +13,10 @@ class OrderProduct(BaseModel):
     order_product = Column(
         Integer, ForeignKey('products.id'), nullable=False)
     order_quantity = Column(Integer, nullable=False, default=1)
+
+    description = Column(String(255), nullable=True,
+                         default="Detalhes simulados do pedido")
+
     order_date = Column(DateTime(timezone=True),
                         nullable=False, default=func.now())
 

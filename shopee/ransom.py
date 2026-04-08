@@ -1,8 +1,10 @@
 import pymysql
-from Crypto.Cipher import AES
-import base64
+# from Crypto.Cipher import AES
+# import base64
+from datetime import datetime
+import time
 
-# --- dados de conexao com rds ---
+# --- Dados de conexão com o RDS ---
 connection = pymysql.connect(
     host='webshopdb.cg1i0mwk2ggb.us-east-1.rds.amazonaws.com',
     user='admin',
@@ -12,57 +14,71 @@ connection = pymysql.connect(
     cursorclass=pymysql.cursors.DictCursor
 )
 
-# --- Chave criptografica-----
-key = b'este_e_um_exemplo_de_chave_32_bytes!!'
-cipher = AES.new(key, AES.MODE_ECB)
+
+LOG_FILE = "/home/ubuntu/shopee/rto_log.txt"
+with open(LOG_FILE, "a") as f:
+    f.write(f"[{datetime.now()}] [RANSOMWARE] Ataque simulado iniciado\n")
 
 
-def pad(s):
-    return s + (16 - len(s) % 16) * chr(16 - len(s) % 16)
-
-
-def encrypt(text):
-    padded = pad(text)
-    encrypted = cipher.encrypt(padded.encode('utf-8'))
-    return base64.b64encode(encrypted).decode('utf-8')
-
-
+BATCH_SIZE = 1000
+SLEEP_SECONDS = 3
 try:
     with connection:
         with connection.cursor() as cursor:
-            print("Iniciando ataque simulado...")
+            print("Iniciando ataque simulado (com batches e intervalo)...")
+            total_atualizados = 0
 
-            cursor.execute(
-                "SELECT id, description, order_quantity, order_date FROM order_products")
-            rows = cursor.fetchall()
-
-            for i, row in enumerate(rows):
-
-                desc = row['description'] or ""
-                qty = str(row['order_quantity']
-                          ) if row['order_quantity'] is not None else "0"
-                date = str(row['order_date']
-                           ) if row['order_date'] is not None else ""
-
-                encrypted_desc = encrypt(desc)
-                encrypted_qty = encrypt(qty)
-                encrypted_date = encrypt(date)
+            while True:
 
                 cursor.execute(
-                    """
-                    UPDATE order_products
-                    SET description = %s,
-                        order_quantity = %s,
-                        order_date = %s
-                    WHERE id = %s
-                    """,
-                    (encrypted_desc, encrypted_qty, encrypted_date, row['id'])
+                    f"SELECT id FROM order_products WHERE is_encrypted = FALSE LIMIT {BATCH_SIZE}"
                 )
+                rows = cursor.fetchall()
+                if not rows:
+                    break
+
+                ids = [row["id"] for row in rows]
+                format_strings = ",".join(["%s"] * len(ids))
+
+                cursor.execute(
+                    f"UPDATE order_products SET is_encrypted = TRUE WHERE id IN ({format_strings})",
+                    ids
+                )
+                connection.commit()
+                time.sleep(SLEEP_SECONDS)
+
+              #  total_atualizados += cursor.rowcount
+               # print(
+                #    f"  -> Atualizados {total_atualizados} registros até agora...")
+
+            """
+            print("Iniciando ataque simulado COM criptografia...")
+
+            cursor.execute("SELECT id, description FROM order_products")
+            rows = cursor.fetchall()
+            updates = []
+
+            for i, row in enumerate(rows):
+                desc = row['description'] or ""
+                encrypted_desc = encrypt(desc)
+                updates.append((encrypted_desc, row['id']))
 
                 if i % 100 == 0:
                     print(f"  -> Processados {i} registros...")
 
-        connection.commit()
-        print("Todas as colunas foram criptografadas com sucesso.")
+            cursor.executemany(
+                "UPDATE order_products SET description = %s, is_encrypted = TRUE WHERE id = %s",
+                updates
+            )
+            print(f"{len(updates)} registros criptografados e atualizados.")
+            """
+
+        with open(LOG_FILE, "a") as f:
+            f.write(
+                f"[{datetime.now()}] [RANSOMWARE] Atualização concluída com sucesso\n")
+
 except Exception as e:
+    error_msg = f"[{datetime.now()}] [ERRO] {str(e)}\n"
+    with open(LOG_FILE, "a") as f:
+        f.write(error_msg)
     print("Erro durante o ataque simulado:", e)

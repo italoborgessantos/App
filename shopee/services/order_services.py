@@ -42,9 +42,10 @@ def get_orders(limit, offset):
         resultado.append({
             "id": order.id,
             "order_client": order.order_client,
-            "client_name": order.order.name,  # 👈 Aqui
+            "client_name": order.order.name,
             "order_product": order.order_product,
-            "product_name": order.product.name,  # 👈 Aqui também
+            "product_name": order.product.name,
+            "description": order.description,
             "quantity": order.order_quantity,
             "order_date": order.order_date.isoformat()
         })

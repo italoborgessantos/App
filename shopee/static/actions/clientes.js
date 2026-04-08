@@ -21,7 +21,7 @@ export function paginaAnterior() {
 export async function listarClientes() {
   const token= document.cookie.split('; ').find(row => row.startsWith('token-user=')).split('=')[1];
   try {
-    const response = await api.get("clients", {
+    const response = await api.get("/clients", {
       headers: {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${token}`,
